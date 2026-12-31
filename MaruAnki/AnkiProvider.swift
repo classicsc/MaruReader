@@ -44,6 +44,12 @@ protocol AnkiProvider: Sendable {
                      deckName: String,
                      modelName: String,
                      duplicateOptions: DuplicateDetectionOptions) async -> Bool
+    /// For each note's plain-text fields, whether Anki would reject it as a duplicate, in order.
+    /// Providers that cannot ask Anki return all false.
+    func duplicates(of notes: [[String: String]],
+                    deckName: String,
+                    modelName: String,
+                    duplicateOptions: DuplicateDetectionOptions) async -> [Bool]
     func getAnkiProfiles() async -> AnkiProfileListingResponse
     func getAnkiDecks(forProfile profileName: String) async -> AnkiDeckListingResponse
     func getAnkiModels(forProfile profileName: String) async -> AnkiModelListingResponse
@@ -56,6 +62,14 @@ extension AnkiProvider {
                      duplicateOptions _: DuplicateDetectionOptions) async -> Bool
     {
         false
+    }
+
+    func duplicates(of notes: [[String: String]],
+                    deckName _: String,
+                    modelName _: String,
+                    duplicateOptions _: DuplicateDetectionOptions) async -> [Bool]
+    {
+        notes.map { _ in false }
     }
 }
 

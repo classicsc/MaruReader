@@ -61,6 +61,33 @@ struct AnkiURLSchemeHandlerTests {
         #expect(decoded.states["inu|いぬ"] == "ready")
     }
 
+    @Test func stateMarksTermsAnkiAlreadyHasAsExisting() async throws {
+        let response = makeResponse(termKey: "neko|ねこ")
+        let manager = MockAnkiConnectionManager(
+            isReady: true,
+            profileName: "Default",
+            addResult: .success(makeNoteResult()),
+            ankiExpressions: ["inu", "neko"]
+        )
+        let noteService = MockAnkiNoteService(existingTermKeys: ["neko|ねこ"])
+        let handler = AnkiURLSchemeHandler(noteService: noteService, managerFactory: { manager })
+        let provider = MockLookupProvider(response: response)
+        await handler.setLookupProvider(provider)
+
+        let request = makeStateRequest(requestId: response.requestID.uuidString, terms: [
+            AnkiStateRequestTerm(termKey: "neko|ねこ", expression: "neko", reading: "ねこ"),
+            AnkiStateRequestTerm(termKey: "inu|いぬ", expression: "inu", reading: "いぬ"),
+            AnkiStateRequestTerm(termKey: "tori|とり", expression: "tori", reading: "とり"),
+        ])
+        let data = try await collectResponseBody(from: handler, request: request)
+        let decoded = try JSONDecoder().decode(AnkiStateResponse.self, from: data)
+
+        #expect(decoded.states["neko|ねこ"] == "exists")
+        #expect(decoded.states["inu|いぬ"] == "exists")
+        #expect(decoded.states["tori|とり"] == "ready")
+        #expect(await manager.ankiQueriedExpressions == ["inu", "tori"])
+    }
+
     @Test func addNoteReturnsSuccessAndRecordsNote() async throws {
         let response = makeResponse(termKey: "neko|ねこ")
         let manager = MockAnkiConnectionManager(isReady: true, profileName: "Default", addResult: .success(makeNoteResult()))
@@ -335,14 +362,23 @@ private actor MockAnkiConnectionManager: AnkiConnectionManaging {
     private let profile: String?
     private let addResult: Result<NoteCreationResult, Error>
     private let duplicate: Bool
+    private let ankiExpressions: Set<String>
     private(set) var submittedFields: [String: [TemplateResolvedValue]]?
     private(set) var submittedAllowDuplicate: Bool?
+    private(set) var ankiQueriedExpressions: [String] = []
 
-    init(isReady: Bool, profileName: String?, addResult: Result<NoteCreationResult, Error>, isDuplicate: Bool = false) {
+    init(
+        isReady: Bool,
+        profileName: String?,
+        addResult: Result<NoteCreationResult, Error>,
+        isDuplicate: Bool = false,
+        ankiExpressions: Set<String> = []
+    ) {
         ready = isReady
         profile = profileName
         self.addResult = addResult
         duplicate = isDuplicate
+        self.ankiExpressions = ankiExpressions
     }
 
     var isReady: Bool {
@@ -360,6 +396,11 @@ private actor MockAnkiConnectionManager: AnkiConnectionManaging {
 
     func isDuplicate(expression _: String, reading _: String?, fields _: [String: [TemplateResolvedValue]]) async -> Bool {
         duplicate
+    }
+
+    func ankiDuplicates(for terms: [(expression: String, reading: String?)]) async -> [Bool] {
+        ankiQueriedExpressions += terms.map(\.expression)
+        return terms.map { ankiExpressions.contains($0.expression) }
     }
 
     func addNote(fields: [String: [TemplateResolvedValue]], allowDuplicate: Bool) async throws -> NoteCreationResult {

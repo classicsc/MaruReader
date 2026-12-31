@@ -225,18 +225,36 @@ struct AnkiConnectProvider: AnkiProvider {
         modelName: String,
         duplicateOptions: DuplicateDetectionOptions
     ) async -> Bool {
-        guard duplicateOptions.scope != .none else { return false }
-        let note: [String: Any] = [
-            "deckName": deckName,
-            "modelName": modelName,
-            "fields": fields.mapValues { $0.compactMap(\.text).joined() },
-            "options": Self.noteOptions(for: duplicateOptions, targetDeck: deckName),
-        ]
-        let request = AnkiConnectRequest(action: "canAddNotesWithErrorDetail", params: ["notes": [note]])
-        guard let response: AnkiConnectResponse<[CanAddNoteResult]> = try? await send(request) else {
-            return false
+        await duplicates(
+            of: [fields.mapValues { $0.compactMap(\.text).joined() }],
+            deckName: deckName,
+            modelName: modelName,
+            duplicateOptions: duplicateOptions
+        ).first ?? false
+    }
+
+    /// One `canAddNotesWithErrorDetail` request for all `notes`. Anything but a duplicate error
+    /// (empty first field, old Anki-Connect without the action, connection error) counts as
+    /// not a duplicate.
+    func duplicates(
+        of notes: [[String: String]],
+        deckName: String,
+        modelName: String,
+        duplicateOptions: DuplicateDetectionOptions
+    ) async -> [Bool] {
+        let none = notes.map { _ in false }
+        guard duplicateOptions.scope != .none, !notes.isEmpty else { return none }
+        let options = Self.noteOptions(for: duplicateOptions, targetDeck: deckName)
+        let params = notes.map { fields -> [String: Any] in
+            ["deckName": deckName, "modelName": modelName, "fields": fields, "options": options]
         }
-        return response.result?.first?.error?.lowercased().contains("duplicate") == true
+        let request = AnkiConnectRequest(action: "canAddNotesWithErrorDetail", params: ["notes": params])
+        guard let response: AnkiConnectResponse<[CanAddNoteResult]> = try? await send(request),
+              let results = response.result, results.count == notes.count
+        else {
+            return none
+        }
+        return results.map { $0.error?.lowercased().contains("duplicate") == true }
     }
 
     /// The `options` of an `addNote` request for the configured duplicate handling.
