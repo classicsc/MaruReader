@@ -493,7 +493,7 @@ struct ContentStyle: Codable {
             classes.append("gloss-background")
         }
 
-        if borderStyle != nil && borderWidth != nil && borderColor != nil {
+        if borderStyle != nil, borderWidth != nil, borderColor != nil {
             classes.append("gloss-border")
         } else if borderStyle != nil || borderWidth != nil || borderColor != nil {
             classes.append("gloss-border-partial")

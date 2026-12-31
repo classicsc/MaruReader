@@ -131,7 +131,7 @@ struct TermParsingTests {
         #expect(try encodedJSONString(term.glossary()[0]) == "\"book\"")
     }
 
-    @Test func termBankV1Entry_InvalidAdditionalItemType_ThrowsInvalidData() throws {
+    @Test func termBankV1Entry_InvalidAdditionalItemType_ThrowsInvalidData() {
         // After the first 5 required fields, additional items must be strings (definitions).
         // Here we provide a number (123) which should trigger DictionaryImportError.invalidData.
         let json = """
@@ -145,7 +145,7 @@ struct TermParsingTests {
         }
     }
 
-    @Test func termBankV1Entry_TooFewItems_ThrowsDecodingError() throws {
+    @Test func termBankV1Entry_TooFewItems_ThrowsDecodingError() {
         // Missing the score field (only 4 items) violates the schema minItems=5 and should fail decoding.
         let json = """
         [
