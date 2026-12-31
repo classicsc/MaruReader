@@ -89,10 +89,10 @@
       "attribution" : "Anton Lazarev <alazarev@brave.com>, Andrius Aucinas",
       "category" : "rustCrate",
       "homepageURL" : "https:\/\/github.com\/brave\/adblock-rust\/",
-      "id" : "rust-adblock-0-13-3",
+      "id" : "rust-adblock-0-14-0",
       "licenses" : [
         {
-          "path" : "About\/ThirdPartyLicenses\/Documents\/rust\/rust-adblock-0-13-3-mpl-2-0-1.txt",
+          "path" : "About\/ThirdPartyLicenses\/Documents\/rust\/rust-adblock-0-14-0-mpl-2-0-1.txt",
           "referenceURL" : "https:\/\/github.com\/brave\/adblock-rust\/",
           "title" : "Mozilla Public License 2.0"
         }
@@ -100,7 +100,7 @@
       "name" : "adblock",
       "notes" : "Generated from MaruAdblockFFI\/Cargo.lock using cargo-about.",
       "sourceURL" : "https:\/\/github.com\/brave\/adblock-rust\/",
-      "version" : "0.13.3"
+      "version" : "0.14.0"
     },
     {
       "attribution" : "rushmorem <rushmore@webenchanter.com>",
@@ -174,10 +174,10 @@
       "attribution" : "Marshall Pierce <marshall@mpierce.org>",
       "category" : "rustCrate",
       "homepageURL" : "https:\/\/github.com\/marshallpierce\/rust-base64",
-      "id" : "rust-base64-0-22-1",
+      "id" : "rust-base64-0-23-1",
       "licenses" : [
         {
-          "path" : "About\/ThirdPartyLicenses\/Documents\/rust\/rust-base64-0-22-1-apache-2-0-1.txt",
+          "path" : "About\/ThirdPartyLicenses\/Documents\/rust\/rust-base64-0-23-1-apache-2-0-1.txt",
           "referenceURL" : "https:\/\/github.com\/marshallpierce\/rust-base64",
           "title" : "Apache License 2.0"
         }
@@ -185,7 +185,7 @@
       "name" : "base64",
       "notes" : "Generated from MaruAdblockFFI\/Cargo.lock using cargo-about.",
       "sourceURL" : "https:\/\/github.com\/marshallpierce\/rust-base64",
-      "version" : "0.22.1"
+      "version" : "0.23.1"
     },
     {
       "attribution" : "Alexis Beingessner <a.beingessner@gmail.com>",
@@ -234,9 +234,26 @@
         }
       ],
       "name" : "bitflags",
-      "notes" : "Generated from MaruAdblockFFI\/Cargo.lock and MaruMarkFFI\/Cargo.lock and MaruSudachiFFI\/Cargo.lock using cargo-about.",
+      "notes" : "Generated from MaruMarkFFI\/Cargo.lock and MaruSudachiFFI\/Cargo.lock using cargo-about.",
       "sourceURL" : "https:\/\/github.com\/bitflags\/bitflags",
       "version" : "2.11.1"
+    },
+    {
+      "attribution" : "The Rust Project Developers",
+      "category" : "rustCrate",
+      "homepageURL" : "https:\/\/github.com\/bitflags\/bitflags",
+      "id" : "rust-bitflags-2-13-2",
+      "licenses" : [
+        {
+          "path" : "About\/ThirdPartyLicenses\/Documents\/rust\/rust-bitflags-2-13-2-apache-2-0-1.txt",
+          "referenceURL" : "https:\/\/github.com\/bitflags\/bitflags",
+          "title" : "Apache License 2.0"
+        }
+      ],
+      "name" : "bitflags",
+      "notes" : "Generated from MaruAdblockFFI\/Cargo.lock using cargo-about.",
+      "sourceURL" : "https:\/\/github.com\/bitflags\/bitflags",
+      "version" : "2.13.2"
     },
     {
       "attribution" : "Carl Lerche <me@carllerche.com>, Sean McArthur <sean@seanmonstar.com>",
@@ -456,23 +473,6 @@
       "notes" : "Generated from MaruAdblockFFI\/Cargo.lock using cargo-about.",
       "sourceURL" : "https:\/\/github.com\/google\/flatbuffers",
       "version" : "25.12.19"
-    },
-    {
-      "attribution" : "The rust-url developers",
-      "category" : "rustCrate",
-      "homepageURL" : "https:\/\/github.com\/servo\/rust-url",
-      "id" : "rust-form-urlencoded-1-2-2",
-      "licenses" : [
-        {
-          "path" : "About\/ThirdPartyLicenses\/Documents\/rust\/rust-form-urlencoded-1-2-2-apache-2-0-1.txt",
-          "referenceURL" : "https:\/\/github.com\/servo\/rust-url",
-          "title" : "Apache License 2.0"
-        }
-      ],
-      "name" : "form_urlencoded",
-      "notes" : "Generated from MaruAdblockFFI\/Cargo.lock using cargo-about.",
-      "sourceURL" : "https:\/\/github.com\/servo\/rust-url",
-      "version" : "1.2.2"
     },
     {
       "attribution" : "Andrew Hickman <andrew.hickman1@sky.com>",
@@ -875,9 +875,26 @@
         }
       ],
       "name" : "memchr",
-      "notes" : "Generated from MaruAdblockFFI\/Cargo.lock and MaruMarkFFI\/Cargo.lock and MaruSudachiFFI\/Cargo.lock using cargo-about.",
+      "notes" : "Generated from MaruMarkFFI\/Cargo.lock and MaruSudachiFFI\/Cargo.lock using cargo-about.",
       "sourceURL" : "https:\/\/github.com\/BurntSushi\/memchr",
       "version" : "2.8.0"
+    },
+    {
+      "attribution" : "Andrew Gallant <jamslam@gmail.com>, bluss",
+      "category" : "rustCrate",
+      "homepageURL" : "https:\/\/github.com\/BurntSushi\/memchr",
+      "id" : "rust-memchr-2-8-3",
+      "licenses" : [
+        {
+          "path" : "About\/ThirdPartyLicenses\/Documents\/rust\/rust-memchr-2-8-3-mit-1.txt",
+          "referenceURL" : "https:\/\/github.com\/BurntSushi\/memchr",
+          "title" : "MIT License"
+        }
+      ],
+      "name" : "memchr",
+      "notes" : "Generated from MaruAdblockFFI\/Cargo.lock using cargo-about.",
+      "sourceURL" : "https:\/\/github.com\/BurntSushi\/memchr",
+      "version" : "2.8.3"
     },
     {
       "attribution" : "Dan Burkert <dan@danburkert.com>, Yevhenii Reizner <razrfalcon@gmail.com>, The Contributors",
@@ -998,23 +1015,6 @@
       "version" : "0.1.5"
     },
     {
-      "attribution" : "Emilio Cobos Álvarez <emilio@crisal.io>",
-      "category" : "rustCrate",
-      "homepageURL" : "https:\/\/github.com\/emilio\/precomputed-hash",
-      "id" : "rust-precomputed-hash-0-1-1",
-      "licenses" : [
-        {
-          "path" : "About\/ThirdPartyLicenses\/Documents\/rust\/rust-precomputed-hash-0-1-1-mit-1.txt",
-          "referenceURL" : "https:\/\/github.com\/emilio\/precomputed-hash",
-          "title" : "MIT License"
-        }
-      ],
-      "name" : "precomputed-hash",
-      "notes" : "Generated from MaruAdblockFFI\/Cargo.lock using cargo-about.",
-      "sourceURL" : "https:\/\/github.com\/emilio\/precomputed-hash",
-      "version" : "0.1.1"
-    },
-    {
       "attribution" : "David Tolnay <dtolnay@gmail.com>, Alex Crichton <alex@alexcrichton.com>",
       "category" : "rustCrate",
       "homepageURL" : "https:\/\/github.com\/dtolnay\/proc-macro2",
@@ -1129,7 +1129,7 @@
         }
       ],
       "name" : "regex",
-      "notes" : "Generated from MaruAdblockFFI\/Cargo.lock and MaruSudachiFFI\/Cargo.lock using cargo-about.",
+      "notes" : "Generated from MaruSudachiFFI\/Cargo.lock using cargo-about.",
       "sourceURL" : "https:\/\/github.com\/rust-lang\/regex",
       "version" : "1.12.3"
     },
@@ -1153,6 +1153,23 @@
     {
       "attribution" : "The Rust Project Developers, Andrew Gallant <jamslam@gmail.com>",
       "category" : "rustCrate",
+      "homepageURL" : "https:\/\/github.com\/rust-lang\/regex",
+      "id" : "rust-regex-1-13-2",
+      "licenses" : [
+        {
+          "path" : "About\/ThirdPartyLicenses\/Documents\/rust\/rust-regex-1-13-2-apache-2-0-1.txt",
+          "referenceURL" : "https:\/\/github.com\/rust-lang\/regex",
+          "title" : "Apache License 2.0"
+        }
+      ],
+      "name" : "regex",
+      "notes" : "Generated from MaruAdblockFFI\/Cargo.lock using cargo-about.",
+      "sourceURL" : "https:\/\/github.com\/rust-lang\/regex",
+      "version" : "1.13.2"
+    },
+    {
+      "attribution" : "The Rust Project Developers, Andrew Gallant <jamslam@gmail.com>",
+      "category" : "rustCrate",
       "homepageURL" : "https:\/\/github.com\/rust-lang\/regex\/tree\/master\/regex-automata",
       "id" : "rust-regex-automata-0-4-14",
       "licenses" : [
@@ -1163,9 +1180,26 @@
         }
       ],
       "name" : "regex-automata",
-      "notes" : "Generated from MaruAdblockFFI\/Cargo.lock and MaruMarkFFI\/Cargo.lock and MaruSudachiFFI\/Cargo.lock using cargo-about.",
+      "notes" : "Generated from MaruMarkFFI\/Cargo.lock and MaruSudachiFFI\/Cargo.lock using cargo-about.",
       "sourceURL" : "https:\/\/github.com\/rust-lang\/regex",
       "version" : "0.4.14"
+    },
+    {
+      "attribution" : "The Rust Project Developers, Andrew Gallant <jamslam@gmail.com>",
+      "category" : "rustCrate",
+      "homepageURL" : "https:\/\/github.com\/rust-lang\/regex\/tree\/master\/regex-automata",
+      "id" : "rust-regex-automata-0-4-19",
+      "licenses" : [
+        {
+          "path" : "About\/ThirdPartyLicenses\/Documents\/rust\/rust-regex-automata-0-4-19-apache-2-0-1.txt",
+          "referenceURL" : "https:\/\/github.com\/rust-lang\/regex",
+          "title" : "Apache License 2.0"
+        }
+      ],
+      "name" : "regex-automata",
+      "notes" : "Generated from MaruAdblockFFI\/Cargo.lock using cargo-about.",
+      "sourceURL" : "https:\/\/github.com\/rust-lang\/regex",
+      "version" : "0.4.19"
     },
     {
       "attribution" : "The Rust Project Developers, Andrew Gallant <jamslam@gmail.com>",
@@ -1180,7 +1214,7 @@
         }
       ],
       "name" : "regex-syntax",
-      "notes" : "Generated from MaruAdblockFFI\/Cargo.lock and MaruSudachiFFI\/Cargo.lock using cargo-about.",
+      "notes" : "Generated from MaruSudachiFFI\/Cargo.lock using cargo-about.",
       "sourceURL" : "https:\/\/github.com\/rust-lang\/regex",
       "version" : "0.8.10"
     },
@@ -1200,6 +1234,23 @@
       "notes" : "Generated from MaruMarkFFI\/Cargo.lock using cargo-about.",
       "sourceURL" : "https:\/\/github.com\/rust-lang\/regex",
       "version" : "0.8.11"
+    },
+    {
+      "attribution" : "The Rust Project Developers, Andrew Gallant <jamslam@gmail.com>",
+      "category" : "rustCrate",
+      "homepageURL" : "https:\/\/github.com\/rust-lang\/regex\/tree\/master\/regex-syntax",
+      "id" : "rust-regex-syntax-0-8-12",
+      "licenses" : [
+        {
+          "path" : "About\/ThirdPartyLicenses\/Documents\/rust\/rust-regex-syntax-0-8-12-apache-2-0-1.txt",
+          "referenceURL" : "https:\/\/github.com\/rust-lang\/regex",
+          "title" : "Apache License 2.0"
+        }
+      ],
+      "name" : "regex-syntax",
+      "notes" : "Generated from MaruAdblockFFI\/Cargo.lock using cargo-about.",
+      "sourceURL" : "https:\/\/github.com\/rust-lang\/regex",
+      "version" : "0.8.12"
     },
     {
       "attribution" : "The Rust Project Developers",
@@ -1304,9 +1355,26 @@
         }
       ],
       "name" : "serde",
-      "notes" : "Generated from MaruAdblockFFI\/Cargo.lock and MaruMarkFFI\/Cargo.lock and MaruSudachiFFI\/Cargo.lock using cargo-about.",
+      "notes" : "Generated from MaruMarkFFI\/Cargo.lock and MaruSudachiFFI\/Cargo.lock using cargo-about.",
       "sourceURL" : "https:\/\/github.com\/serde-rs\/serde",
       "version" : "1.0.228"
+    },
+    {
+      "attribution" : "Erick Tryzelaar <erick.tryzelaar@gmail.com>, David Tolnay <dtolnay@gmail.com>",
+      "category" : "rustCrate",
+      "homepageURL" : "https:\/\/serde.rs",
+      "id" : "rust-serde-1-0-229",
+      "licenses" : [
+        {
+          "path" : "About\/ThirdPartyLicenses\/Documents\/rust\/rust-serde-1-0-229-apache-2-0-1.txt",
+          "referenceURL" : "https:\/\/github.com\/serde-rs\/serde",
+          "title" : "Apache License 2.0"
+        }
+      ],
+      "name" : "serde",
+      "notes" : "Generated from MaruAdblockFFI\/Cargo.lock using cargo-about.",
+      "sourceURL" : "https:\/\/github.com\/serde-rs\/serde",
+      "version" : "1.0.229"
     },
     {
       "attribution" : "Erick Tryzelaar <erick.tryzelaar@gmail.com>, David Tolnay <dtolnay@gmail.com>",
@@ -1321,9 +1389,26 @@
         }
       ],
       "name" : "serde_core",
-      "notes" : "Generated from MaruAdblockFFI\/Cargo.lock and MaruMarkFFI\/Cargo.lock and MaruSudachiFFI\/Cargo.lock using cargo-about.",
+      "notes" : "Generated from MaruMarkFFI\/Cargo.lock and MaruSudachiFFI\/Cargo.lock using cargo-about.",
       "sourceURL" : "https:\/\/github.com\/serde-rs\/serde",
       "version" : "1.0.228"
+    },
+    {
+      "attribution" : "Erick Tryzelaar <erick.tryzelaar@gmail.com>, David Tolnay <dtolnay@gmail.com>",
+      "category" : "rustCrate",
+      "homepageURL" : "https:\/\/serde.rs",
+      "id" : "rust-serde-core-1-0-229",
+      "licenses" : [
+        {
+          "path" : "About\/ThirdPartyLicenses\/Documents\/rust\/rust-serde-core-1-0-229-apache-2-0-1.txt",
+          "referenceURL" : "https:\/\/github.com\/serde-rs\/serde",
+          "title" : "Apache License 2.0"
+        }
+      ],
+      "name" : "serde_core",
+      "notes" : "Generated from MaruAdblockFFI\/Cargo.lock using cargo-about.",
+      "sourceURL" : "https:\/\/github.com\/serde-rs\/serde",
+      "version" : "1.0.229"
     },
     {
       "attribution" : "Erick Tryzelaar <erick.tryzelaar@gmail.com>, David Tolnay <dtolnay@gmail.com>",
@@ -1345,10 +1430,10 @@
     {
       "category" : "rustCrate",
       "homepageURL" : "https:\/\/github.com\/serde-rs\/json",
-      "id" : "rust-serde-json-1-0-154",
+      "id" : "rust-serde-json-1-0-157",
       "licenses" : [
         {
-          "path" : "About\/ThirdPartyLicenses\/Documents\/rust\/rust-serde-json-1-0-154-apache-2-0-1.txt",
+          "path" : "About\/ThirdPartyLicenses\/Documents\/rust\/rust-serde-json-1-0-157-apache-2-0-1.txt",
           "referenceURL" : "https:\/\/github.com\/serde-rs\/json",
           "title" : "Apache License 2.0"
         }
@@ -1356,7 +1441,7 @@
       "name" : "serde_json",
       "notes" : "Generated from MaruAdblockFFI\/Cargo.lock using cargo-about.",
       "sourceURL" : "https:\/\/github.com\/serde-rs\/json",
-      "version" : "1.0.154"
+      "version" : "1.0.157"
     },
     {
       "category" : "rustCrate",
@@ -1495,6 +1580,23 @@
       "version" : "3.0.3"
     },
     {
+      "attribution" : "David Tolnay <dtolnay@gmail.com>",
+      "category" : "rustCrate",
+      "homepageURL" : "https:\/\/github.com\/dtolnay\/syn",
+      "id" : "rust-syn-3-0-5",
+      "licenses" : [
+        {
+          "path" : "About\/ThirdPartyLicenses\/Documents\/rust\/rust-syn-3-0-5-apache-2-0-1.txt",
+          "referenceURL" : "https:\/\/github.com\/dtolnay\/syn",
+          "title" : "Apache License 2.0"
+        }
+      ],
+      "name" : "syn",
+      "notes" : "Generated from MaruMarkFFI\/Cargo.lock using cargo-about.",
+      "sourceURL" : "https:\/\/github.com\/dtolnay\/syn",
+      "version" : "3.0.5"
+    },
+    {
       "attribution" : "Nika Layzell <nika@thelayzells.com>",
       "category" : "rustCrate",
       "homepageURL" : "https:\/\/github.com\/mystor\/synstructure",
@@ -1575,9 +1677,26 @@
         }
       ],
       "name" : "thiserror",
-      "notes" : "Generated from MaruAdblockFFI\/Cargo.lock and MaruSudachiFFI\/Cargo.lock using cargo-about.",
+      "notes" : "Generated from MaruSudachiFFI\/Cargo.lock using cargo-about.",
       "sourceURL" : "https:\/\/github.com\/dtolnay\/thiserror",
       "version" : "2.0.21"
+    },
+    {
+      "attribution" : "David Tolnay <dtolnay@gmail.com>",
+      "category" : "rustCrate",
+      "homepageURL" : "https:\/\/github.com\/dtolnay\/thiserror",
+      "id" : "rust-thiserror-2-0-24",
+      "licenses" : [
+        {
+          "path" : "About\/ThirdPartyLicenses\/Documents\/rust\/rust-thiserror-2-0-24-apache-2-0-1.txt",
+          "referenceURL" : "https:\/\/github.com\/dtolnay\/thiserror",
+          "title" : "Apache License 2.0"
+        }
+      ],
+      "name" : "thiserror",
+      "notes" : "Generated from MaruAdblockFFI\/Cargo.lock using cargo-about.",
+      "sourceURL" : "https:\/\/github.com\/dtolnay\/thiserror",
+      "version" : "2.0.24"
     },
     {
       "attribution" : "The ICU4X Project Developers",
@@ -1792,10 +1911,10 @@
     {
       "category" : "rustCrate",
       "homepageURL" : "https:\/\/mozilla.github.io\/uniffi-rs",
-      "id" : "rust-uniffi-0-32-1",
+      "id" : "rust-uniffi-0-33-0",
       "licenses" : [
         {
-          "path" : "About\/ThirdPartyLicenses\/Documents\/rust\/rust-uniffi-0-32-1-mpl-2-0-1.txt",
+          "path" : "About\/ThirdPartyLicenses\/Documents\/rust\/rust-uniffi-0-33-0-mpl-2-0-1.txt",
           "referenceURL" : "https:\/\/github.com\/mozilla\/uniffi-rs",
           "title" : "Mozilla Public License 2.0"
         }
@@ -1803,15 +1922,15 @@
       "name" : "uniffi",
       "notes" : "Generated from MaruAdblockFFI\/Cargo.lock and MaruMarkFFI\/Cargo.lock and MaruSudachiFFI\/Cargo.lock using cargo-about.",
       "sourceURL" : "https:\/\/github.com\/mozilla\/uniffi-rs",
-      "version" : "0.32.1"
+      "version" : "0.33.0"
     },
     {
       "category" : "rustCrate",
       "homepageURL" : "https:\/\/mozilla.github.io\/uniffi-rs",
-      "id" : "rust-uniffi-core-0-32-1",
+      "id" : "rust-uniffi-core-0-33-0",
       "licenses" : [
         {
-          "path" : "About\/ThirdPartyLicenses\/Documents\/rust\/rust-uniffi-core-0-32-1-mpl-2-0-1.txt",
+          "path" : "About\/ThirdPartyLicenses\/Documents\/rust\/rust-uniffi-core-0-33-0-mpl-2-0-1.txt",
           "referenceURL" : "https:\/\/github.com\/mozilla\/uniffi-rs",
           "title" : "Mozilla Public License 2.0"
         }
@@ -1819,15 +1938,15 @@
       "name" : "uniffi_core",
       "notes" : "Generated from MaruAdblockFFI\/Cargo.lock and MaruMarkFFI\/Cargo.lock and MaruSudachiFFI\/Cargo.lock using cargo-about.",
       "sourceURL" : "https:\/\/github.com\/mozilla\/uniffi-rs",
-      "version" : "0.32.1"
+      "version" : "0.33.0"
     },
     {
       "category" : "rustCrate",
       "homepageURL" : "https:\/\/mozilla.github.io\/uniffi-rs",
-      "id" : "rust-uniffi-meta-0-32-1",
+      "id" : "rust-uniffi-meta-0-33-0",
       "licenses" : [
         {
-          "path" : "About\/ThirdPartyLicenses\/Documents\/rust\/rust-uniffi-meta-0-32-1-mpl-2-0-1.txt",
+          "path" : "About\/ThirdPartyLicenses\/Documents\/rust\/rust-uniffi-meta-0-33-0-mpl-2-0-1.txt",
           "referenceURL" : "https:\/\/github.com\/mozilla\/uniffi-rs",
           "title" : "Mozilla Public License 2.0"
         }
@@ -1835,15 +1954,15 @@
       "name" : "uniffi_meta",
       "notes" : "Generated from MaruAdblockFFI\/Cargo.lock and MaruMarkFFI\/Cargo.lock and MaruSudachiFFI\/Cargo.lock using cargo-about.",
       "sourceURL" : "https:\/\/github.com\/mozilla\/uniffi-rs",
-      "version" : "0.32.1"
+      "version" : "0.33.0"
     },
     {
       "category" : "rustCrate",
       "homepageURL" : "https:\/\/mozilla.github.io\/uniffi-rs",
-      "id" : "rust-uniffi-pipeline-0-32-1",
+      "id" : "rust-uniffi-pipeline-0-33-0",
       "licenses" : [
         {
-          "path" : "About\/ThirdPartyLicenses\/Documents\/rust\/rust-uniffi-pipeline-0-32-1-mpl-2-0-1.txt",
+          "path" : "About\/ThirdPartyLicenses\/Documents\/rust\/rust-uniffi-pipeline-0-33-0-mpl-2-0-1.txt",
           "referenceURL" : "https:\/\/github.com\/mozilla\/uniffi-rs",
           "title" : "Mozilla Public License 2.0"
         }
@@ -1851,24 +1970,7 @@
       "name" : "uniffi_pipeline",
       "notes" : "Generated from MaruAdblockFFI\/Cargo.lock and MaruMarkFFI\/Cargo.lock and MaruSudachiFFI\/Cargo.lock using cargo-about.",
       "sourceURL" : "https:\/\/github.com\/mozilla\/uniffi-rs",
-      "version" : "0.32.1"
-    },
-    {
-      "attribution" : "The rust-url developers",
-      "category" : "rustCrate",
-      "homepageURL" : "https:\/\/github.com\/servo\/rust-url",
-      "id" : "rust-url-2-5-8",
-      "licenses" : [
-        {
-          "path" : "About\/ThirdPartyLicenses\/Documents\/rust\/rust-url-2-5-8-apache-2-0-1.txt",
-          "referenceURL" : "https:\/\/github.com\/servo\/rust-url",
-          "title" : "Apache License 2.0"
-        }
-      ],
-      "name" : "url",
-      "notes" : "Generated from MaruAdblockFFI\/Cargo.lock using cargo-about.",
-      "sourceURL" : "https:\/\/github.com\/servo\/rust-url",
-      "version" : "2.5.8"
+      "version" : "0.33.0"
     },
     {
       "attribution" : "Henri Sivonen <hsivonen@hsivonen.fi>",
@@ -2161,9 +2263,9 @@
         }
       ],
       "name" : "SQLite.swift",
-      "revision" : "964c300fb0736699ce945c9edb56ecd62eba27a3",
+      "revision" : "d89a552d616700b566a6d237a41f2895b80eed5a",
       "sourceURL" : "https:\/\/github.com\/stephencelis\/SQLite.swift.git",
-      "version" : "0.16.0"
+      "version" : "0.18.0"
     },
     {
       "category" : "spm",
@@ -2193,9 +2295,9 @@
         }
       ],
       "name" : "swift-collections",
-      "revision" : "35a1edcb8ebd2bfe251d587f0b69e62af28f508c",
+      "revision" : "c423e344e9d88520855da70b8e51c38624895e8b",
       "sourceURL" : "https:\/\/github.com\/apple\/swift-collections.git",
-      "version" : "1.7.3"
+      "version" : "1.7.8"
     },
     {
       "category" : "spm",
@@ -2225,9 +2327,9 @@
         }
       ],
       "name" : "SwiftSoup",
-      "revision" : "e7f85f4d3dd91ca9a1e94d3328aa1ed5120a8c0f",
+      "revision" : "8397a860c6955924b584c50c5265c6aac0970015",
       "sourceURL" : "https:\/\/github.com\/scinfu\/SwiftSoup.git",
-      "version" : "2.14.3"
+      "version" : "2.14.4"
     },
     {
       "category" : "spm",
@@ -2272,11 +2374,11 @@
         }
       ],
       "name" : "ZIPFoundation",
-      "revision" : "adb49c8bfe060cc187370b12fa081012a6440b86",
+      "revision" : "4f8ac5b26ed781ce48deff08bd47222f3e220d06",
       "sourceURL" : "https:\/\/github.com\/readium\/ZIPFoundation.git",
-      "version" : "3.0.1"
+      "version" : "3.0.2"
     }
   ],
-  "generatedAt" : "2026-10-25T04:10:47.442Z",
+  "generatedAt" : "2026-12-31T19:21:15.441Z",
   "schemaVersion" : 1
 }
