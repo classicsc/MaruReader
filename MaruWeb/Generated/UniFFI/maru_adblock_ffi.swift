@@ -46,6 +46,13 @@ fileprivate extension ForeignBytes {
             data: rawBufferPointer.baseAddress?.assumingMemoryBound(to: UInt8.self)
         )
     }
+
+    init(mutableRawBufferPointer: UnsafeMutableRawBufferPointer) {
+        self.init(
+            len: Int32(mutableRawBufferPointer.count),
+            data: mutableRawBufferPointer.baseAddress?.assumingMemoryBound(to: UInt8.self)
+        )
+    }
 }
 
 // Converter for `&[u8]` / `[ByRef] bytes` arguments.
@@ -84,6 +91,21 @@ fileprivate enum FfiConverterByRefBytes: FfiConverter {
 
     static func write(_ value: Data, into buf: inout [UInt8]) {
         fatalError("ByRef bytes cannot be written to a buffer: zero-copy &[u8] is only supported in argument position, not nested in records/options/etc.")
+    }
+}
+
+// Converter for `&mut [u8]` / `[ByMutRef] bytes` arguments.
+//
+// Zero-copy and foreign -> Rust only, like `FfiConverterByRefBytes`, but the
+// buffer is writable: Rust's writes through the pointer land directly in the
+// caller's `Data`. The scope-bound `lower(_:_body:)` takes the `Data` `inout`
+// and runs the full FFI call inside `withUnsafeMutableBytes`, whose pointer is
+// only valid for the closure's duration.
+fileprivate enum FfiConverterByMutRefBytes {
+    static func lower<R>(_ value: inout Data, _ body: (ForeignBytes) throws -> R) rethrows -> R {
+        return try value.withUnsafeMutableBytes { rawBuf in
+            try body(ForeignBytes(mutableRawBufferPointer: rawBuf))
+        }
     }
 }
 
@@ -573,7 +595,7 @@ public protocol AdblockCosmeticFilterEngineProtocol: AnyObject, Sendable {
      * Navigation checks complement WebKit's content rules, before a tab is created.
      */
     func blocksNavigation(url: String, sourceUrl: String, mainFrame: Bool, method: String)  -> Bool
-
+    
     func hiddenClassIdSelectors(classes: [String], ids: [String], exceptions: [String])  -> [String]
     
     func resourcesForUrl(url: String)  -> AdblockCosmeticResources
@@ -657,7 +679,7 @@ open func blocksNavigation(url: String, sourceUrl: String, mainFrame: Bool, meth
     )
 })
 }
-
+    
 open func hiddenClassIdSelectors(classes: [String], ids: [String], exceptions: [String]) -> [String]  {
     return try!  FfiConverterSequenceString.lift(try! rustCall() {
         uniffiCallStatus in
@@ -721,7 +743,7 @@ public func FfiConverterTypeAdblockCosmeticFilterEngine_lift(_ handle: UInt64) t
 #if swift(>=5.8)
 @_documentation(visibility: private)
 #endif
-public func FfiConverterTypeAdblockCosmeticFilterEngine_lower(_ value: AdblockCosmeticFilterEngine) -> UInt64 {
+@Sendable public func FfiConverterTypeAdblockCosmeticFilterEngine_lower(_ value: AdblockCosmeticFilterEngine) -> UInt64 {
     return FfiConverterTypeAdblockCosmeticFilterEngine.lower(value)
 }
 
@@ -773,7 +795,7 @@ public func FfiConverterTypeAdblockConversionOptions_lift(_ buf: RustBuffer) thr
 #if swift(>=5.8)
 @_documentation(visibility: private)
 #endif
-public func FfiConverterTypeAdblockConversionOptions_lower(_ value: AdblockConversionOptions) -> RustBuffer {
+@Sendable public func FfiConverterTypeAdblockConversionOptions_lower(_ value: AdblockConversionOptions) -> RustBuffer {
     return FfiConverterTypeAdblockConversionOptions.lower(value)
 }
 
@@ -831,7 +853,7 @@ public func FfiConverterTypeAdblockConversionResult_lift(_ buf: RustBuffer) thro
 #if swift(>=5.8)
 @_documentation(visibility: private)
 #endif
-public func FfiConverterTypeAdblockConversionResult_lower(_ value: AdblockConversionResult) -> RustBuffer {
+@Sendable public func FfiConverterTypeAdblockConversionResult_lower(_ value: AdblockConversionResult) -> RustBuffer {
     return FfiConverterTypeAdblockConversionResult.lower(value)
 }
 
@@ -897,7 +919,7 @@ public func FfiConverterTypeAdblockCosmeticResources_lift(_ buf: RustBuffer) thr
 #if swift(>=5.8)
 @_documentation(visibility: private)
 #endif
-public func FfiConverterTypeAdblockCosmeticResources_lower(_ value: AdblockCosmeticResources) -> RustBuffer {
+@Sendable public func FfiConverterTypeAdblockCosmeticResources_lower(_ value: AdblockCosmeticResources) -> RustBuffer {
     return FfiConverterTypeAdblockCosmeticResources.lower(value)
 }
 
@@ -959,7 +981,7 @@ public func FfiConverterTypeAdblockFilterListInput_lift(_ buf: RustBuffer) throw
 #if swift(>=5.8)
 @_documentation(visibility: private)
 #endif
-public func FfiConverterTypeAdblockFilterListInput_lower(_ value: AdblockFilterListInput) -> RustBuffer {
+@Sendable public func FfiConverterTypeAdblockFilterListInput_lower(_ value: AdblockFilterListInput) -> RustBuffer {
     return FfiConverterTypeAdblockFilterListInput.lower(value)
 }
 
@@ -1050,7 +1072,7 @@ public func FfiConverterTypeAdblockConversionError_lift(_ buf: RustBuffer) throw
 #if swift(>=5.8)
 @_documentation(visibility: private)
 #endif
-public func FfiConverterTypeAdblockConversionError_lower(_ value: AdblockConversionError) -> RustBuffer {
+@Sendable public func FfiConverterTypeAdblockConversionError_lower(_ value: AdblockConversionError) -> RustBuffer {
     return FfiConverterTypeAdblockConversionError.lower(value)
 }
 
@@ -1115,7 +1137,7 @@ public func FfiConverterTypeAdblockFilterListFormat_lift(_ buf: RustBuffer) thro
 #if swift(>=5.8)
 @_documentation(visibility: private)
 #endif
-public func FfiConverterTypeAdblockFilterListFormat_lower(_ value: AdblockFilterListFormat) -> RustBuffer {
+@Sendable public func FfiConverterTypeAdblockFilterListFormat_lower(_ value: AdblockFilterListFormat) -> RustBuffer {
     return FfiConverterTypeAdblockFilterListFormat.lower(value)
 }
 
@@ -1188,7 +1210,7 @@ public func FfiConverterTypeAdblockFilterRuleTypes_lift(_ buf: RustBuffer) throw
 #if swift(>=5.8)
 @_documentation(visibility: private)
 #endif
-public func FfiConverterTypeAdblockFilterRuleTypes_lower(_ value: AdblockFilterRuleTypes) -> RustBuffer {
+@Sendable public func FfiConverterTypeAdblockFilterRuleTypes_lower(_ value: AdblockFilterRuleTypes) -> RustBuffer {
     return FfiConverterTypeAdblockFilterRuleTypes.lower(value)
 }
 
@@ -1261,25 +1283,25 @@ private enum InitializationResult {
 // the code inside is only computed once.
 private let initializationResult: InitializationResult = {
     // Get the bindings contract version from our ComponentInterface
-    let bindings_contract_version = 30
+    let bindings_contract_version = 33
     // Get the scaffolding contract version by calling the into the dylib
     let scaffolding_contract_version = ffi_maru_adblock_ffi_uniffi_contract_version()
     if bindings_contract_version != scaffolding_contract_version {
         return InitializationResult.contractVersionMismatch
     }
-    if (uniffi_maru_adblock_ffi_checksum_func_convert_filter_lists_to_content_rule_list_json() != 20859) {
+    if (uniffi_maru_adblock_ffi_checksum_func_convert_filter_lists_to_content_rule_list_json() != 7353) {
         return InitializationResult.apiChecksumMismatch
     }
-    if (uniffi_maru_adblock_ffi_checksum_method_adblockcosmeticfilterengine_blocks_navigation() != 52720) {
+    if (uniffi_maru_adblock_ffi_checksum_method_adblockcosmeticfilterengine_blocks_navigation() != 37967) {
         return InitializationResult.apiChecksumMismatch
     }
-    if (uniffi_maru_adblock_ffi_checksum_method_adblockcosmeticfilterengine_hidden_class_id_selectors() != 5564) {
+    if (uniffi_maru_adblock_ffi_checksum_method_adblockcosmeticfilterengine_hidden_class_id_selectors() != 17413) {
         return InitializationResult.apiChecksumMismatch
     }
-    if (uniffi_maru_adblock_ffi_checksum_method_adblockcosmeticfilterengine_resources_for_url() != 58231) {
+    if (uniffi_maru_adblock_ffi_checksum_method_adblockcosmeticfilterengine_resources_for_url() != 57529) {
         return InitializationResult.apiChecksumMismatch
     }
-    if (uniffi_maru_adblock_ffi_checksum_constructor_adblockcosmeticfilterengine_new() != 64945) {
+    if (uniffi_maru_adblock_ffi_checksum_constructor_adblockcosmeticfilterengine_new() != 27229) {
         return InitializationResult.apiChecksumMismatch
     }
 

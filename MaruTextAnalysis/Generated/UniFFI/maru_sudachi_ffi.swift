@@ -46,6 +46,13 @@ fileprivate extension ForeignBytes {
             data: rawBufferPointer.baseAddress?.assumingMemoryBound(to: UInt8.self)
         )
     }
+
+    init(mutableRawBufferPointer: UnsafeMutableRawBufferPointer) {
+        self.init(
+            len: Int32(mutableRawBufferPointer.count),
+            data: mutableRawBufferPointer.baseAddress?.assumingMemoryBound(to: UInt8.self)
+        )
+    }
 }
 
 // Converter for `&[u8]` / `[ByRef] bytes` arguments.
@@ -84,6 +91,21 @@ fileprivate enum FfiConverterByRefBytes: FfiConverter {
 
     static func write(_ value: Data, into buf: inout [UInt8]) {
         fatalError("ByRef bytes cannot be written to a buffer: zero-copy &[u8] is only supported in argument position, not nested in records/options/etc.")
+    }
+}
+
+// Converter for `&mut [u8]` / `[ByMutRef] bytes` arguments.
+//
+// Zero-copy and foreign -> Rust only, like `FfiConverterByRefBytes`, but the
+// buffer is writable: Rust's writes through the pointer land directly in the
+// caller's `Data`. The scope-bound `lower(_:_body:)` takes the `Data` `inout`
+// and runs the full FFI call inside `withUnsafeMutableBytes`, whose pointer is
+// only valid for the closure's duration.
+fileprivate enum FfiConverterByMutRefBytes {
+    static func lower<R>(_ value: inout Data, _ body: (ForeignBytes) throws -> R) rethrows -> R {
+        return try value.withUnsafeMutableBytes { rawBuf in
+            try body(ForeignBytes(mutableRawBufferPointer: rawBuf))
+        }
     }
 }
 
@@ -667,7 +689,7 @@ public func FfiConverterTypeSudachiAnalyzer_lift(_ handle: UInt64) throws -> Sud
 #if swift(>=5.8)
 @_documentation(visibility: private)
 #endif
-public func FfiConverterTypeSudachiAnalyzer_lower(_ value: SudachiAnalyzer) -> UInt64 {
+@Sendable public func FfiConverterTypeSudachiAnalyzer_lower(_ value: SudachiAnalyzer) -> UInt64 {
     return FfiConverterTypeSudachiAnalyzer.lower(value)
 }
 
@@ -731,7 +753,7 @@ public func FfiConverterTypeFuriganaSpan_lift(_ buf: RustBuffer) throws -> Furig
 #if swift(>=5.8)
 @_documentation(visibility: private)
 #endif
-public func FfiConverterTypeFuriganaSpan_lower(_ value: FuriganaSpan) -> RustBuffer {
+@Sendable public func FfiConverterTypeFuriganaSpan_lower(_ value: FuriganaSpan) -> RustBuffer {
     return FfiConverterTypeFuriganaSpan.lower(value)
 }
 
@@ -846,7 +868,7 @@ public func FfiConverterTypeSudachiAnalyzerError_lift(_ buf: RustBuffer) throws 
 #if swift(>=5.8)
 @_documentation(visibility: private)
 #endif
-public func FfiConverterTypeSudachiAnalyzerError_lower(_ value: SudachiAnalyzerError) -> RustBuffer {
+@Sendable public func FfiConverterTypeSudachiAnalyzerError_lower(_ value: SudachiAnalyzerError) -> RustBuffer {
     return FfiConverterTypeSudachiAnalyzerError.lower(value)
 }
 
@@ -908,22 +930,22 @@ private enum InitializationResult {
 // the code inside is only computed once.
 private let initializationResult: InitializationResult = {
     // Get the bindings contract version from our ComponentInterface
-    let bindings_contract_version = 30
+    let bindings_contract_version = 33
     // Get the scaffolding contract version by calling the into the dylib
     let scaffolding_contract_version = ffi_maru_sudachi_ffi_uniffi_contract_version()
     if bindings_contract_version != scaffolding_contract_version {
         return InitializationResult.contractVersionMismatch
     }
-    if (uniffi_maru_sudachi_ffi_checksum_method_sudachianalyzer_generate_segments() != 51880) {
+    if (uniffi_maru_sudachi_ffi_checksum_method_sudachianalyzer_generate_segments() != 37094) {
         return InitializationResult.apiChecksumMismatch
     }
-    if (uniffi_maru_sudachi_ffi_checksum_method_sudachianalyzer_normalized_form() != 28645) {
+    if (uniffi_maru_sudachi_ffi_checksum_method_sudachianalyzer_normalized_form() != 13206) {
         return InitializationResult.apiChecksumMismatch
     }
-    if (uniffi_maru_sudachi_ffi_checksum_method_sudachianalyzer_warm_up() != 44154) {
+    if (uniffi_maru_sudachi_ffi_checksum_method_sudachianalyzer_warm_up() != 22977) {
         return InitializationResult.apiChecksumMismatch
     }
-    if (uniffi_maru_sudachi_ffi_checksum_constructor_sudachianalyzer_new() != 11766) {
+    if (uniffi_maru_sudachi_ffi_checksum_constructor_sudachianalyzer_new() != 38784) {
         return InitializationResult.apiChecksumMismatch
     }
 
