@@ -553,6 +553,32 @@ struct AnkiConnectProviderTests {
         #expect(!unsupported)
     }
 
+    @Test func duplicates_asksForAllNotesInOneRequestAndKeepsOrder() async throws {
+        let mock = MockNetworkProvider()
+        mock.queuePermissionGrantedResponse()
+        mock.queueResultResponse([
+            ["canAdd": true],
+            ["canAdd": false, "error": "cannot create note because it is a duplicate"],
+            ["canAdd": false, "error": "cannot create note because it is empty"],
+        ])
+
+        let provider = try await AnkiConnectProvider(host: "localhost", port: 8765, network: mock)
+        let duplicateOptions = DuplicateDetectionOptions(scope: .collection, deckName: nil, includeChildDecks: false, checkAllModels: true)
+
+        let result = await provider.duplicates(
+            of: [["Expression": "猫"], ["Expression": "先日"], ["Expression": ""]],
+            deckName: "Mining",
+            modelName: "Lapis",
+            duplicateOptions: duplicateOptions
+        )
+
+        #expect(result == [false, true, false])
+        let body = try #require(try mock.lastRequestBodyAsJSON())
+        #expect(body["action"] as? String == "canAddNotesWithErrorDetail")
+        let notes = try #require((body["params"] as? [String: Any])?["notes"] as? [[String: Any]])
+        #expect(notes.map { $0["fields"] as? [String: String] } == [["Expression": "猫"], ["Expression": "先日"], ["Expression": ""]])
+    }
+
     @Test func addNote_genericError_throwsApiError() async throws {
         let mock = MockNetworkProvider()
         mock.queuePermissionGrantedResponse()

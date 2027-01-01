@@ -125,6 +125,37 @@ public actor AnkiConnectionManager {
         )
     }
 
+    /// For each looked-up term, whether Anki would reject its note as a duplicate under the
+    /// configured scope, in order. A lookup knows only the expression and reading, so the
+    /// probe fills just the fields mapped to exactly one of them; Anki compares the note
+    /// type's first field, and a probe that leaves it empty is never a duplicate.
+    public func ankiDuplicates(for terms: [(expression: String, reading: String?)]) async -> [Bool] {
+        guard isReady,
+              let provider,
+              let duplicateOptions,
+              let fieldMap,
+              let deckName,
+              let modelName
+        else {
+            return terms.map { _ in false }
+        }
+        let notes = terms.map { term in
+            fieldMap.map.compactMapValues { values -> String? in
+                switch values {
+                case [.expression]: term.expression
+                case [.reading]: term.reading ?? ""
+                default: nil
+                }
+            }
+        }
+        return await provider.duplicates(
+            of: notes,
+            deckName: deckName,
+            modelName: modelName,
+            duplicateOptions: duplicateOptions
+        )
+    }
+
     /// Add a note from already resolved field values, such as an edited draft.
     /// - Parameter allowDuplicate: Adds the note even where the configured scope would reject it.
     @discardableResult

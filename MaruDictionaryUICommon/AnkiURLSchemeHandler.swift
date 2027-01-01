@@ -26,6 +26,7 @@ protocol AnkiConnectionManaging: Sendable {
     var profileName: String? { get async }
     func makeNoteDraft(resolver: any TemplateValueResolver) async throws -> AnkiNoteDraft
     func isDuplicate(expression: String, reading: String?, fields: [String: [TemplateResolvedValue]]) async -> Bool
+    func ankiDuplicates(for terms: [(expression: String, reading: String?)]) async -> [Bool]
     func addNote(fields: [String: [TemplateResolvedValue]], allowDuplicate: Bool) async throws -> NoteCreationResult
 }
 
@@ -188,10 +189,15 @@ public final actor AnkiURLSchemeHandler: URLSchemeHandler {
             profileName: profileName
         )
 
+        // Notes added outside MaruReader (desktop Anki, other apps) exist only in Anki.
+        let unrecorded = terms.filter { !existingTermKeys.contains($0.termKey) }
+        let inAnki = await manager.ankiDuplicates(for: unrecorded.map { (expression: $0.expression, reading: $0.reading) })
+        let ankiTermKeys = Set(zip(unrecorded, inAnki).filter(\.1).map(\.0.termKey))
+
         var states: [String: String] = [:]
         for term in terms {
-            let state = existingTermKeys.contains(term.termKey) ? "exists" : "ready"
-            states[term.termKey] = state
+            let exists = existingTermKeys.contains(term.termKey) || ankiTermKeys.contains(term.termKey)
+            states[term.termKey] = exists ? "exists" : "ready"
         }
 
         let tapAction = AnkiAddButtonPreferences.tapAction == .openEditor ? "edit" : "add"
